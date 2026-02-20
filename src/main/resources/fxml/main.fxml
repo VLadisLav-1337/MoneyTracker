@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/20" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.finance.MainController" spacing="10" prefWidth="750" prefHeight="560">
+
+    <padding>
+        <Insets top="15" right="20" bottom="15" left="20"/>
+    </padding>
+
+    <!-- Верхня панель -->
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <Label text="💰 Finance Tracker" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="loginButton" text="🔑 Увійти" onAction="#handleShowLoginDialog"
+                style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-size: 12px;
+                       -fx-padding: 5 12 5 12; -fx-background-radius: 5; -fx-cursor: hand;"/>
+    </HBox>
+
+    <Separator/>
+
+    <!-- Вкладки -->
+    <TabPane VBox.vgrow="ALWAYS" tabClosingPolicy="UNAVAILABLE">
+
+        <!-- Вкладка 1: Таблиця -->
+        <Tab text="📋  Транзакції">
+            <VBox spacing="10">
+                <padding><Insets top="10"/></padding>
+
+                <TableView fx:id="transactionTable" VBox.vgrow="ALWAYS" prefHeight="380">
+                    <columns>
+                        <TableColumn fx:id="dateColumn" text="Дата" prefWidth="110"/>
+                        <TableColumn fx:id="amountColumn" text="Сума" prefWidth="110"/>
+                        <TableColumn fx:id="categoryColumn" text="Категорія" prefWidth="140"/>
+                        <TableColumn fx:id="commentColumn" text="Коментар" prefWidth="250"/>
+                    </columns>
+                    <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                    </columnResizePolicy>
+                </TableView>
+
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Button text="+ Дохід" onAction="#handleAddIncome"
+                            style="-fx-background-color: #d4edda; -fx-text-fill: #155724; -fx-font-weight: bold;"/>
+                    <Button text="- Витрата" onAction="#handleAddExpense"
+                            style="-fx-background-color: #f8d7da; -fx-text-fill: #721c24; -fx-font-weight: bold;"/>
+                    <Button text="🗑 Видалити" onAction="#handleDelete"
+                            style="-fx-background-color: #fff3cd; -fx-text-fill: #856404;"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="balanceLabel" text="Баланс: 0,00 грн"
+                           style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                </HBox>
+            </VBox>
+        </Tab>
+
+        <!-- Вкладка 2: Графік -->
+        <Tab text="📊  Аналітика">
+            <VBox spacing="15" alignment="TOP_CENTER">
+                <padding><Insets top="15" left="10" right="10"/></padding>
+
+                <HBox spacing="20" alignment="CENTER">
+                    <VBox alignment="CENTER" spacing="4"
+                          style="-fx-background-color: #eaf6ee; -fx-background-radius: 8; -fx-padding: 12 24 12 24;">
+                        <Label text="Доходи" style="-fx-text-fill: #555; -fx-font-size: 12px;"/>
+                        <Label fx:id="incomeLabel" text="0.00 грн"
+                               style="-fx-text-fill: #27ae60; -fx-font-size: 16px; -fx-font-weight: bold;"/>
+                    </VBox>
+                    <VBox alignment="CENTER" spacing="4"
+                          style="-fx-background-color: #fdf0f0; -fx-background-radius: 8; -fx-padding: 12 24 12 24;">
+                        <Label text="Витрати" style="-fx-text-fill: #555; -fx-font-size: 12px;"/>
+                        <Label fx:id="expenseLabel" text="0.00 грн"
+                               style="-fx-text-fill: #c0392b; -fx-font-size: 16px; -fx-font-weight: bold;"/>
+                    </VBox>
+                </HBox>
+
+                <PieChart fx:id="categoryChart" title="Витрати по категоріях"
+                          VBox.vgrow="ALWAYS" prefHeight="340"
+                          animated="true" labelsVisible="true"/>
+
+                <Label fx:id="chartHintLabel" text="Додайте транзакції, щоб побачити графік"
+                       style="-fx-text-fill: #aaa; -fx-font-size: 13px;" alignment="CENTER"/>
+            </VBox>
+        </Tab>
+
+    </TabPane>
+
+</VBox>
